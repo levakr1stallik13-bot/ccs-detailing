@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCS-Detailing — детейлинг и защита кузова в Краснодаре</title>
+<meta name="description" content="CCS-Detailing: профессиональный детейлинг, полировка и защита кузова в Краснодаре. Рассчитайте стоимость онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { bg: '#0A0B0E', card: '#12151C', line: '#222631', accent: '#06B6D4', accent2: '#0EA5E9' },
+      fontFamily: { head: ['Unbounded', 'Montserrat', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+  body { background: #0A0B0E; color: #E5E7EB; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+  .font-head { font-family: 'Unbounded', sans-serif; }
+  .card { background: #12151C; border: 1px solid #222631; border-radius: 20px; transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .card:hover { border-color: rgba(6,182,212,.55); box-shadow: 0 0 32px -6px rgba(6,182,212,.35); transform: translateY(-3px); }
+  .btn-primary { background: linear-gradient(135deg, #06B6D4, #0EA5E9); color: #04141a; font-weight: 700; transition: box-shadow .25s, transform .2s; }
+  .btn-primary:hover { box-shadow: 0 0 28px rgba(6,182,212,.55); transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid #2c3242; color: #fff; transition: border-color .25s, background .25s; }
+  .btn-ghost:hover { border-color: #06B6D4; background: rgba(6,182,212,.08); }
+  .glow-text { background: linear-gradient(90deg, #67E8F9, #06B6D4, #0EA5E9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .body-btn.active, .svc-card.active { border-color: #06B6D4; background: rgba(6,182,212,.10); box-shadow: 0 0 24px -6px rgba(6,182,212,.5); }
+  .svc-card .check { opacity: 0; transform: scale(.6); transition: .2s; }
+  .svc-card.active .check { opacity: 1; transform: scale(1); }
+  .hero-bg { background-color: #0d1118; background-image: linear-gradient(90deg, #0A0B0E 8%, rgba(10,11,14,.82) 45%, rgba(10,11,14,.35) 100%), linear-gradient(0deg, #0A0B0E 0%, rgba(10,11,14,0) 40%), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=70'); background-size: cover; background-position: center; }
+  .step-line { background: linear-gradient(90deg, transparent, #06B6D4, transparent); }
+  .modal-wrap { opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .modal-wrap.open { opacity: 1; pointer-events: auto; }
+  .modal-box { transform: translateY(20px) scale(.97); transition: transform .25s; }
+  .modal-wrap.open .modal-box { transform: none; }
+  input.field { background: #0A0B0E; border: 1px solid #222631; border-radius: 14px; padding: 14px 16px; width: 100%; color: #fff; font-size: 16px; outline: none; transition: border-color .2s; }
+  input.field:focus { border-color: #06B6D4; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.show { opacity: 1; transform: none; }
+  ::selection { background: #06B6D4; color: #000; }
+</style>
+</head>
+<body>
+
+<!-- Шапка -->
+<header id="top" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+    <a href="#top" class="font-head font-bold text-lg tracking-wider text-white">CCS<span class="text-accent">-</span>DETAILING</a>
+    <nav class="hidden lg:flex items-center gap-8 text-sm text-gray-300">
+      <a href="#services" class="hover:text-accent transition">Услуги</a>
+      <a href="#calc" class="hover:text-accent transition">Калькулятор</a>
+      <a href="#reviews" class="hover:text-accent transition">Отзывы</a>
+      <a href="#contacts" class="hover:text-accent transition">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+79000000000" class="hidden md:flex items-center gap-2 text-sm text-gray-200 hover:text-accent transition"><i data-lucide="phone" class="w-4 h-4"></i>+7 (900) 000-00-00</a>
+      <button data-open-modal class="btn-primary rounded-xl px-5 h-11 text-sm">Записаться</button>
+      <button id="burger" class="lg:hidden w-11 h-11 rounded-xl btn-ghost flex items-center justify-center" aria-label="Меню"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-bg/95 backdrop-blur border-t border-line">
+    <div class="px-4 py-3 flex flex-col">
+      <a href="#services" class="mnav py-4 text-lg border-b border-line">Услуги</a>
+      <a href="#calc" class="mnav py-4 text-lg border-b border-line">Калькулятор</a>
+      <a href="#reviews" class="mnav py-4 text-lg border-b border-line">Отзывы</a>
+      <a href="#contacts" class="mnav py-4 text-lg border-b border-line">Контакты</a>
+      <a href="tel:+79000000000" class="py-4 text-lg text-accent">+7 (900) 000-00-00</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- Первый экран -->
+<section class="hero-bg min-h-screen flex items-center pt-24 pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+    <div class="max-w-2xl">
+      <h1 class="font-head font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight">Вернём вашему авто <span class="glow-text">состояние нового</span> и надёжно защитим</h1>
+      <p class="mt-6 text-lg text-gray-300 max-w-xl">Профессиональный детейлинг, полировка и защита кузова в Краснодаре. Бережно восстанавливаем блеск, защищаем лак и обновляем салон.</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href="#calc" class="btn-primary rounded-2xl h-14 px-8 flex items-center justify-center gap-2 text-base"><i data-lucide="calculator" class="w-5 h-5"></i>Рассчитать стоимость</a>
+        <button data-open-modal class="btn-ghost rounded-2xl h-14 px-8 flex items-center justify-center gap-2 text-base"><i data-lucide="calendar-check" class="w-5 h-5"></i>Записаться в студию</button>
+      </div>
+      <div class="mt-10 flex items-center gap-2 text-sm text-gray-400"><i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>г. Краснодар, ул. 1 Мая, 210</div>
+    </div>
+  </div>
+</section>
+
+<!-- Преимущества -->
+<section id="services" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal max-w-2xl mb-12">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Почему мы</p>
+      <h2 class="font-head font-semibold text-2xl sm:text-3xl">Работаем так, чтобы вы гордились своим авто</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="card reveal p-6"><div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5"><i data-lucide="sparkles" class="w-6 h-6"></i></div><h3 class="font-semibold text-lg mb-2">Бережная полировка</h3><p class="text-gray-400 text-sm leading-relaxed">Замеряем толщину ЛКП и убираем дефекты без истончения лака.</p></div>
+      <div class="card reveal p-6"><div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5"><i data-lucide="shield-check" class="w-6 h-6"></i></div><h3 class="font-semibold text-lg mb-2">Сертифицированные составы</h3><p class="text-gray-400 text-sm leading-relaxed">Используем проверенные керамические и защитные покрытия.</p></div>
+      <div class="card reveal p-6"><div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5"><i data-lucide="badge-check" class="w-6 h-6"></i></div><h3 class="font-semibold text-lg mb-2">Гарантия на работы</h3><p class="text-gray-400 text-sm leading-relaxed">Даём письменную гарантию на выполненные работы и покрытия.</p></div>
+      <div class="card reveal p-6"><div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5"><i data-lucide="lightbulb" class="w-6 h-6"></i></div><h3 class="font-semibold text-lg mb-2">Чистый бокс, свет</h3><p class="text-gray-400 text-sm leading-relaxed">Светлый чистый бокс на ул. 1 Мая, 210 с правильным светом для точной работы.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Конфигуратор -->
+<section id="calc" class="py-20 bg-[#0d0f14] border-y border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal max-w-2xl mb-12">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Калькулятор</p>
+      <h2 class="font-head font-semibold text-2xl sm:text-3xl">Рассчитайте стоимость за минуту</h2>
+      <p class="text-gray-400 mt-3">Выберите класс кузова и нужные услуги — цена и время пересчитаются сразу.</p>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6 items-start">
+      <div class="lg:col-span-2 space-y-8">
+        <div>
+          <h3 class="font-semibold text-lg mb-4 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-accent text-black text-sm font-bold flex items-center justify-center">1</span>Класс кузова</h3>
+          <div id="bodyList" class="grid sm:grid-cols-3 gap-3"></div>
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg mb-4 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-accent text-black text-sm font-bold flex items-center justify-center">2</span>Услуги</h3>
+          <div id="svcList" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+      <aside class="card p-6 lg:sticky lg:top-28 hover:!transform-none">
+        <p class="text-gray-400 text-sm">Ваш комплекс</p>
+        <p id="sumBody" class="font-semibold mt-1"></p>
+        <ul id="sumList" class="mt-3 space-y-1.5 text-sm text-gray-300 min-h-[48px]"></ul>
+        <div class="my-5 h-px bg-line"></div>
+        <div class="flex items-end justify-between">
+          <span class="text-gray-400 text-sm">Итого</span>
+          <span id="sumPrice" class="font-head font-bold text-3xl glow-text">0 ₽</span>
+        </div>
+        <div class="flex items-center justify-between mt-3 text-sm">
+          <span class="text-gray-400 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4"></i>Время работы</span>
+          <span id="sumTime" class="font-medium">—</span>
+        </div>
+        <button id="bookCalc" class="btn-primary rounded-2xl h-14 w-full mt-6 text-base disabled:opacity-40 disabled:cursor-not-allowed">Записаться на выбранный комплекс</button>
+        <p class="text-xs text-gray-500 mt-3 text-center">Окончательная цена — после осмотра авто</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Как мы работаем -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal max-w-2xl mb-14">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Процесс</p>
+      <h2 class="font-head font-semibold text-2xl sm:text-3xl">Как мы работаем</h2>
+    </div>
+    <div class="relative">
+      <div class="hidden lg:block absolute top-6 left-[12%] right-[12%] h-px step-line"></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="reveal relative text-center lg:text-center"><div class="w-12 h-12 mx-auto rounded-full bg-card border border-accent text-accent font-bold flex items-center justify-center relative z-10">1</div><h3 class="font-semibold text-lg mt-5 mb-2">Осмотр под светом</h3><p class="text-gray-400 text-sm">Оцениваем состояние лака и салона, согласовываем план и цену.</p></div>
+        <div class="reveal relative text-center"><div class="w-12 h-12 mx-auto rounded-full bg-card border border-accent text-accent font-bold flex items-center justify-center relative z-10">2</div><h3 class="font-semibold text-lg mt-5 mb-2">Деликатная мойка</h3><p class="text-gray-400 text-sm">Бережно моем и готовим поверхность к дальнейшим работам.</p></div>
+        <div class="reveal relative text-center"><div class="w-12 h-12 mx-auto rounded-full bg-card border border-accent text-accent font-bold flex items-center justify-center relative z-10">3</div><h3 class="font-semibold text-lg mt-5 mb-2">Полировка и защита</h3><p class="text-gray-400 text-sm">Полируем, наносим защитные составы, делаем химчистку салона.</p></div>
+        <div class="reveal relative text-center"><div class="w-12 h-12 mx-auto rounded-full bg-card border border-accent text-accent font-bold flex items-center justify-center relative z-10">4</div><h3 class="font-semibold text-lg mt-5 mb-2">Контроль и выдача</h3><p class="text-gray-400 text-sm">Проверяем результат вместе с вами и выдаём авто с гарантией.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы -->
+<section id="reviews" class="py-20 bg-[#0d0f14] border-y border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="reveal max-w-2xl mb-12">
+      <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Отзывы</p>
+      <h2 class="font-head font-semibold text-2xl sm:text-3xl">5.0 на Яндекс Картах</h2>
+      <p class="text-gray-400 mt-3">Более 40 отзывов от владельцев авто</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <article class="card reveal p-6">
+        <div class="flex items-center gap-1 mb-4 text-yellow-400"><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><span class="ml-2 text-sm text-white font-semibold">5.0</span></div>
+        <p class="text-gray-300 text-sm leading-relaxed">«Делал восстановительную полировку — машина блестит как с салона, голограммы и мелкие царапины ушли. Ребята всё показали под лампой, остался очень доволен».</p>
+        <div class="mt-5 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/15 text-accent flex items-center justify-center font-bold">А</div><div><p class="text-sm font-semibold">Андрей К.</p><p class="text-xs text-gray-500">Яндекс Карты</p></div></div>
+      </article>
+      <article class="card reveal p-6">
+        <div class="flex items-center gap-1 mb-4 text-yellow-400"><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><span class="ml-2 text-sm text-white font-semibold">5.0</span></div>
+        <p class="text-gray-300 text-sm leading-relaxed">«Заказала химчистку салона после поездки с детьми. Пятна от сока вывели полностью, запах пропал, сиденья как новые. Спасибо за аккуратную работу!»</p>
+        <div class="mt-5 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/15 text-accent flex items-center justify-center font-bold">М</div><div><p class="text-sm font-semibold">Мария С.</p><p class="text-xs text-gray-500">Яндекс Карты</p></div></div>
+      </article>
+      <article class="card reveal p-6">
+        <div class="flex items-center gap-1 mb-4 text-yellow-400"><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><i data-lucide="star" class="w-4 h-4 fill-yellow-400"></i><span class="ml-2 text-sm text-white font-semibold">5.0</span></div>
+        <p class="text-gray-300 text-sm leading-relaxed">«Очень аккуратное отношение к машине: всё прикрыли, ничего лишнего не трогали. Нанесли керамику, вода теперь просто скатывается. Рекомендую».</p>
+        <div class="mt-5 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/15 text-accent flex items-center justify-center font-bold">Д</div><div><p class="text-sm font-semibold">Дмитрий В.</p><p class="text-xs text-gray-500">Яндекс Карты</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Контакты -->
+<section id="contacts" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="card reveal p-8 md:p-12 hover:!transform-none grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-3">Контакты</p>
+        <h2 class="font-head font-semibold text-2xl sm:text-3xl mb-6">Ждём вас в студии</h2>
+        <ul class="space-y-4 text-gray-300">
+          <li class="flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i><span>г. Краснодар, ул. 1 Мая, 210</span></li>
+          <li class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i><a href="tel:+79000000000" class="hover:text-accent">+7 (900) 000-00-00</a></li>
+          <li class="flex gap-3"><i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400 shrink-0 mt-0.5"></i><span>Рейтинг 5.0 на Яндекс Картах (40+ отзывов)</span></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-4">
+        <a href="tel:+79000000000" class="btn-primary rounded-2xl h-14 flex items-center justify-center gap-2"><i data-lucide="phone-call" class="w-5 h-5"></i>Позвонить</a>
+        <a href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%201%20%D0%9C%D0%B0%D1%8F%2C%20210&rtt=auto" target="_blank" rel="noopener" class="btn-ghost rounded-2xl h-14 flex items-center justify-center gap-2"><i data-lucide="navigation" class="w-5 h-5"></i>Открыть маршрут в Яндекс Картах</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-line py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-500 text-center md:text-left">
+    <span class="font-head font-bold text-gray-300">CCS<span class="text-accent">-</span>DETAILING</span>
+    <span>Демо-макет, не официальный сайт. Цены и отзывы приведены для примера.</span>
+  </div>
+</footer>
+
+<!-- Модальное окно -->
+<div id="modal" class="modal-wrap fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm" aria-hidden="true">
+  <div class="modal-box card hover:!transform-none w-full sm:max-w-md max-h-[92vh] overflow-y-auto p-6 sm:p-8 rounded-b-none sm:rounded-b-[20px]" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="flex items-start justify-between mb-5">
+      <h3 id="modalTitle" class="font-head font-semibold text-xl">Запись в студию</h3>
+      <button id="modalClose" class="w-10 h-10 rounded-xl btn-ghost flex items-center justify-center" aria-label="Закрыть"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="bookForm" class="space-y-4" novalidate>
+      <div><label class="text-sm text-gray-400 mb-1.5 block" for="fName">Ваше имя</label><input id="fName" class="field" type="text" placeholder="Например, Иван" autocomplete="name"></div>
+      <div><label class="text-sm text-gray-400 mb-1.5 block" for="fPhone">Телефон</label><input id="fPhone" class="field" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
+      <div><label class="text-sm text-gray-400 mb-1.5 block" for="fCar">Марка и модель авто</label><input id="fCar" class="field" type="text" placeholder="Например, Toyota Camry"></div>
+      <div id="fComplex" class="rounded-2xl border border-line bg-bg p-4 text-sm">
+        <p class="text-gray-400 mb-1">Выбранный комплекс</p>
+        <p id="fComplexBody" class="font-medium"></p>
+        <p id="fComplexList" class="text-gray-300 mt-1"></p>
+        <p id="fComplexSum" class="text-accent font-semibold mt-2"></p>
+      </div>
+      <p id="formError" class="hidden text-sm text-red-400"></p>
+      <button type="submit" class="btn-primary rounded-2xl h-14 w-full text-base">Отправить заявку</button>
+    </form>
+    <div id="formOk" class="hidden text-center py-6">
+      <div class="w-16 h-16 mx-auto rounded-full bg-accent/15 text-accent flex items-center justify-center mb-4"><i data-lucide="check" class="w-8 h-8"></i></div>
+      <h4 class="font-head font-semibold text-lg mb-2">Заявка отправлена!</h4>
+      <p class="text-gray-400 text-sm">Это демо-режим: данные никуда не отправляются. В реальном сайте мы бы перезвонили вам в течение 15 минут.</p>
+      <button id="okClose" class="btn-ghost rounded-2xl h-12 px-8 mt-6">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BODIES = [
+    { id: 'sedan', name: 'Седан / Хэтчбек', k: 1.0, icon: 'car' },
+    { id: 'cross', name: 'Кроссовер', k: 1.2, icon: 'car-front' },
+    { id: 'suv', name: 'Внедорожник / Минивэн', k: 1.4, icon: 'truck' }
+  ];
+  var SERVICES = [
+    { id: 'polish', name: 'Восстановительная полировка кузова', price: 18000, hours: 10, icon: 'sparkles' },
+    { id: 'ceramic', name: 'Нанесение керамического покрытия', price: 25000, hours: 8, icon: 'shield' },
+    { id: 'ppf', name: 'Оклейка зон риска полиуретановой плёнкой', price: 30000, hours: 8, icon: 'layers' },
+    { id: 'interior', name: 'Глубокая химчистка салона', price: 12000, hours: 6, icon: 'armchair' },
+    { id: 'lights', name: 'Полировка и защита фар', price: 3500, hours: 1.5, icon: 'lightbulb' },
+    { id: 'rain', name: 'Антидождь на все стёкла', price: 2500, hours: 1, icon: 'droplets' }
+  ];
+  var state = { body: BODIES[0], services: {} };
+
+  function fmt(n) { return n.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽'; }
+  function selected() { return SERVICES.filter(function (s) { return state.services[s.id]; }); }
+
+  function timeText(h) {
+    if (h <= 0) return '—';
+    if (h <= 2) return 'около 1–2 часов';
+    if (h <= 4) return '2–4 часа';
+    if (h <= 8) return '6–8 часов';
+    var days = Math.ceil(h / 8);
+    return 'от ' + days + (days === 1 ? ' дня' : days < 5 ? ' дней' : ' дней');
+  }
+
+  function renderBodies() {
+    var box = document.getElementById('bodyList');
+    box.innerHTML = '';
+    BODIES.forEach(function (b) {
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'body-btn card min-h-[84px] p-4 text-left flex items-center gap-3 hover:!transform-none' + (b.id === state.body.id ? ' active' : '');
+      el.innerHTML = '<span class="w-11 h-11 shrink-0 rounded-xl bg-accent/10 text-accent flex items-center justify-center"><i data-lucide="' + b.icon + '" class="w-5 h-5"></i></span><span><span class="block font-semibold text-sm">' + b.name + '</span><span class="block text-xs text-gray-400 mt-0.5">коэффициент ×' + b.k.toFixed(1) + '</span></span>';
+      el.addEventListener('click', function () { state.body = b; renderBodies(); update(); });
+      box.appendChild(el);
+    });
+    lucide.createIcons();
+  }
+
+  function renderServices() {
+    var box = document.getElementById('svcList');
+    box.innerHTML = '';
+    SERVICES.forEach(function (s) {
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.setAttribute('role', 'checkbox');
+      el.className = 'svc-card card min-h-[96px] p-4 text-left flex items-start gap-3 hover:!transform-none';
+      el.innerHTML = '<span class="w-11 h-11 shrink-0 rounded-xl bg-accent/10 text-accent flex items-center justify-center"><i data-lucide="' + s.icon + '" class="w-5 h-5"></i></span><span class="flex-1"><span class="block font-semibold text-sm leading-snug">' + s.name + '</span><span class="block text-xs text-gray-400 mt-1">от ' + fmt(s.price) + '</span></span><span class="check w-6 h-6 shrink-0 rounded-full bg-accent text-black flex items-center justify-center"><i data-lucide="check" class="w-4 h-4"></i></span>';
+      el.addEventListener('click', function () {
+        state.services[s.id] = !state.services[s.id];
+        el.classList.toggle('active', !!state.services[s.id]);
+        el.setAttribute('aria-checked', state.services[s.id] ? 'true' : 'false');
+        update();
+      });
+      box.appendChild(el);
+    });
+    lucide.createIcons();
+  }
+
+  function totals() {
+    var sel = selected();
+    var sum = sel.reduce(function (a, s) { return a + s.price; }, 0);
+    var hours = sel.reduce(function (a, s) { return a + s.hours; }, 0);
+    return { sel: sel, price: Math.round(sum * state.body.k / 100) * 100, hours: hours };
+  }
+
+  function update() {
+    var t = totals();
+    document.getElementById('sumBody').textContent = state.body.name;
+    var ul = document.getElementById('sumList');
+    ul.innerHTML = '';
+    if (!t.sel.length) {
+      ul.innerHTML = '<li class="text-gray-500">Выберите хотя бы одну услугу</li>';
+    } else {
+      t.sel.forEach(function (s) {
+        var li = document.createElement('li');
+        li.className = 'flex gap-2';
+        li.innerHTML = '<span class="text-accent">•</span><span></span>';
+        li.lastChild.textContent = s.name;
+        ul.appendChild(li);
+      });
+    }
+    document.getElementById('sumPrice').textContent = fmt(t.price);
+    document.getElementById('sumTime').textContent = timeText(t.hours);
+    document.getElementById('bookCalc').disabled = !t.sel.length;
+  }
+
+  /* Модальное окно */
+  var modal = document.getElementById('modal');
+  var form = document.getElementById('bookForm');
+  var ok = document.getElementById('formOk');
+  var err = document.getElementById('formError');
+
+  function fillComplex(fromCalc) {
+    var box = document.getElementById('fComplex');
+    var t = totals();
+    if (fromCalc && t.sel.length) {
+      box.classList.remove('hidden');
+      document.getElementById('fComplexBody').textContent = 'Кузов: ' + state.body.name;
+      document.getElementById('fComplexList').textContent = t.sel.map(function (s) { return s.name; }).join('; ');
+      document.getElementById('fComplexSum').textContent = 'Ориентировочно: ' + fmt(t.price) + ' · ' + timeText(t.hours);
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  function openModal(fromCalc) {
+    form.classList.remove('hidden');
+    ok.classList.add('hidden');
+    err.classList.add('hidden');
+    fillComplex(fromCalc);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { document.getElementById('fName').focus(); }, 250);
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-modal]').forEach(function (b) {
+    b.addEventListener('click', function () { openModal(false); });
+  });
+  document.getElementById('bookCalc').addEventListener('click', function () { openModal(true); });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('okClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var digits = phone.replace(/\D/g, '');
+    if (name.length < 2) { err.textContent = 'Пожалуйста, введите ваше имя.'; err.classList.remove('hidden'); return; }
+    if (digits.length < 10) { err.textContent = 'Введите корректный номер телефона.'; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    form.classList.add('hidden');
+    ok.classList.remove('hidden');
+    form.reset();
+  });
+
+  /* Меню, шапка, появление блоков */
+  var menu = document.getElementById('mobileMenu');
+  document.getElementById('burger').addEventListener('click', function () { menu.classList.toggle('hidden'); });
+  document.querySelectorAll('.mnav').forEach(function (a) { a.addEventListener('click', function () { menu.classList.add('hidden'); }); });
+
+  var header = document.getElementById('top');
+  function onScroll() {
+    if (window.scrollY > 20) { header.classList.add('bg-bg/90', 'backdrop-blur', 'border-b', 'border-line'); }
+    else { header.classList.remove('bg-bg/90', 'backdrop-blur', 'border-b', 'border-line'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  renderBodies();
+  renderServices();
+  update();
+  lucide.createIcons();
+})();
+</script>
+</body>
+</html>
